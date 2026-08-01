@@ -1,0 +1,28 @@
+<html>
+  <head>
+    <title>Flashpak Mod Manager</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <h1>Flashpak Mod Manager</h1>
+    <p>How to Flash?</p>
+    <p>1. Download the latest version of Flashpak Mod Manager from the <a href="https://github.com/NataliaKeniganti/FlashPak/releases">releases page</a>.</p> <button class="copy-btn" data-url="https://github.com/NataliaKeniganti/FlashPak/releases/">Copy link</button>
+    <p>2. Extract the downloaded file to a folder on your computer.</p>
+    <p>3. Open the folder and double-click on the Flashpak Mod Manager executable file to launch the program.</p>
+    <p>4. Follow the on-screen instructions to flash your device.</p>
+    <p>5. Once the flashing process is complete, you can close the Flashpak Mod Manager program.</p>
+    <p>6. Enjoy your new firmware!</p>
+    <div class="toast" id="toast">Link copied!</div>
+    <script>
+      const toast = document.getElementById('toast');
+      document.querySelectorAll('.copy-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          navigator.clipboard.writeText(btn.dataset.url).then(() => {
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 1800);
+          });
+        });
+      });
+    </script>
+  </body>
+</html>
