@@ -25,6 +25,8 @@
        }
        header h1{margin:0;color:#111}
        .subtitle{margin:6px 0 0;color:var(--muted)}
+       .logo{display:block;max-width:420px;width:100%;height:auto}
+       main a{color:var(--accent)}
        .actions{display:flex;gap:8px;align-items:center}
        button{font:inherit}
        #theme-toggle{

@@ -1,17 +1,72 @@
-<html>
+<!DOCTYPE html>
+<html lang="en">
   <head>
-    <title>Flashpak Mod Manager</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>FlashPak Mod Manager</title>
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
-    <h1>Flashpak Mod Manager</h1>
-    <p>How to Flash?</p>
-    <p>1. Download the latest version of Flashpak Mod Manager from the <a href="https://github.com/NataliaKeniganti/FlashPak/releases">releases page</a>.</p> <button class="copy-btn" data-url="https://github.com/NataliaKeniganti/FlashPak/releases/">Copy link</button>
-    <p>2. Extract the downloaded file to a folder on your computer.</p>
-    <p>3. Open the folder and double-click on the Flashpak Mod Manager executable file to launch the program.</p>
-    <p>4. Follow the on-screen instructions to flash your device.</p>
-    <p>5. Once the flashing process is complete, you can close the Flashpak Mod Manager program.</p>
-    <p>6. Enjoy your new firmware!</p>
+    <header>
+      <div>
+        <img class="logo" src="assets/logo.svg" alt="FlashPak logo" />
+        <p class="subtitle">FlashPak Mod Manager — 64-bit Windows only</p>
+      </div>
+      <div class="actions">
+        <button id="theme-toggle" type="button" aria-label="Switch theme">Dark mode</button>
+      </div>
+    </header>
+
+    <main>
+      <p>FlashPak Mod Manager is on the <a href="https://github.com/Crepank/FlashPak/releases">releases page</a> and at the top of this repo as <code>FlashPak-Mod-Manager.exe</code>. It works only on 64-bit Windows.</p>
+      <button class="copy-btn" data-url="https://github.com/Crepank/FlashPak/releases/">Copy link</button>
+
+      <h2>Features</h2>
+      <p>These features work now:</p>
+      <ul class="site-list">
+        <li>Shows a list of Xiaomi devices: Redmi Note 8T and 15T Pro</li>
+        <li>Opens the firmware <code>.img</code> download link in your browser for the selected device</li>
+        <li>Lets you choose a firmware <code>.img</code> file and type a partition name</li>
+        <li>Flashes the image with <code>fastboot</code> and shows the output in a log</li>
+        <li>Opens the releases page from the program</li>
+      </ul>
+
+      <h2>Planned (coming soon)</h2>
+      <ul class="site-list">
+        <li>Oppo and Huawei firmware downloads</li>
+        <li>Automatic device detection</li>
+        <li>Automatic check for the newest release</li>
+        <li>Download firmware inside the program</li>
+        <li>Mod installer for extra features and tweaks</li>
+        <li>Saved settings</li>
+      </ul>
+
+      <h2>How to flash</h2>
+      <ol>
+        <li>Download <code>FlashPak-Mod-Manager.exe</code> from the <a href="https://github.com/Crepank/FlashPak/releases">releases page</a>.</li>
+        <li>Install Android platform-tools so <code>fastboot</code> is in your PATH.</li>
+        <li>Open FlashPak Mod Manager and select your device.</li>
+        <li>Click <strong>Download firmware (.img)</strong>, then save the image file.</li>
+        <li>Choose the image file, type the partition name (for example <code>boot</code>), and click <strong>Flash image</strong>.</li>
+        <li>Connect your phone in fastboot mode and wait for the log to say the flash finished.</li>
+        <li>Close the program and restart your phone.</li>
+      </ol>
+
+      <h2>Downloads</h2>
+      <ul class="site-list">
+        <li>
+          <a href="https://github.com/Crepank/FlashPak/raw/refs/heads/main/Xiaomi/Redmi%20Note%208t.img">Xiaomi Redmi Note 8T</a>
+          <button class="copy-btn" data-url="https://github.com/Crepank/FlashPak/raw/refs/heads/main/Xiaomi/Redmi%20Note%208t.img">Copy link</button>
+        </li>
+        <li>
+          <a href="https://github.com/Crepank/FlashPak/raw/refs/heads/main/Xiaomi/Xiaomi%2015T%20Pro.img">Xiaomi 15T Pro</a>
+          <button class="copy-btn" data-url="https://github.com/Crepank/FlashPak/raw/refs/heads/main/Xiaomi/Xiaomi%2015T%20Pro.img">Copy link</button>
+        </li>
+      </ul>
+
+      <p class="note">Made by <a href="https://github.com/Crepank">Crepank</a>.</p>
+    </main>
+
     <div class="toast" id="toast">Link copied!</div>
     <script>
       const toast = document.getElementById('toast');
@@ -22,6 +77,12 @@
             setTimeout(() => toast.classList.remove('show'), 1800);
           });
         });
+      });
+
+      const themeToggle = document.getElementById('theme-toggle');
+      themeToggle.addEventListener('click', () => {
+        const dark = document.body.classList.toggle('dark');
+        themeToggle.textContent = dark ? 'Light mode' : 'Dark mode';
       });
     </script>
   </body>
