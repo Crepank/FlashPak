@@ -22,23 +22,26 @@ jobs:
             echo "Release v1.0 already exists."
             exit 0
           fi
+          cat > notes.md <<'EOF'
+          FlashPak Mod Manager version 1.0 for 64-bit Windows.
+
+          ## Download
+          - FlashPak-Mod-Manager.exe
+
+          ## Features
+          - Shows a list of Xiaomi devices: Redmi Note 8T and 15T Pro
+          - Opens the firmware .img download link in your browser for the selected device
+          - Lets you choose a firmware .img file and type a partition name
+          - Flashes the image with fastboot and shows the output in a log
+          - Opens the releases page from the program
+
+          ## Notes
+          - Windows only (64-bit)
+          - Install Android platform-tools so fastboot is in your PATH
+          - This build was cross-compiled on Linux and was not run on Windows yet. Test it on a Windows PC before you flash.
+          EOF
           gh release create v1.0 FlashPak-Mod-Manager.exe \
             --repo "$GITHUB_REPOSITORY" \
             --target 135f731e176a306dc33b8cad3a5aa3c37dd588cb \
             --title "FlashPak Mod Manager 1.0" \
-            --notes "FlashPak Mod Manager version 1.0 for 64-bit Windows.
-
-## Download
-- FlashPak-Mod-Manager.exe
-
-## Features
-- Shows a list of Xiaomi devices: Redmi Note 8T and 15T Pro
-- Opens the firmware .img download link in your browser for the selected device
-- Lets you choose a firmware .img file and type a partition name
-- Flashes the image with fastboot and shows the output in a log
-- Opens the releases page from the program
-
-## Notes
-- Windows only (64-bit)
-- Install Android platform-tools so fastboot is in your PATH
-- This build was cross-compiled on Linux and was not run on Windows yet. Test it on a Windows PC before you flash."
+            --notes-file notes.md
